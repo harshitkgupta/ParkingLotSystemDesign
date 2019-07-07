@@ -50,6 +50,7 @@ public class ParkingServiceImpl implements ParkingService{
         {
             lock.writeLock().unlock();
         }
+
         return value;
     }
 
@@ -133,7 +134,7 @@ public class ParkingServiceImpl implements ParkingService{
             if (registrationList.size() == 0)
                 System.out.println("Not Found");
             else
-                System.out.println(String.join(",", registrationList));
+                System.out.println(String.join(", ", registrationList));
         }
         catch (Exception e)
         {
