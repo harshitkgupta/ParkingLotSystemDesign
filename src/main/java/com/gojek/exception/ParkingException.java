@@ -16,6 +16,9 @@ public class ParkingException extends Exception {
         this.errorCode = errorCode;
     }
 
+    public ParkingException(String message, Throwable cause) {
+        super(message, cause);
+    }
     public ParkingException(Throwable cause, String errorCode) {
         super(cause);
         this.errorCode = errorCode;

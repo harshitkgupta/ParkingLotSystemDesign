@@ -28,5 +28,4 @@ public class ClosestParkingStrategy implements ParkingStrategy
         {
             freeSlots.remove(availableSlot);
         }
-    }
 }
