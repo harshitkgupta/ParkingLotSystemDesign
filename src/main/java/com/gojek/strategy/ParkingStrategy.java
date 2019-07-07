@@ -1,4 +1,4 @@
-package com.gojek;
+package com.gojek.strategy;
 
 public interface ParkingStrategy {
     public void add(int i);
