@@ -20,8 +20,10 @@ public class MemoryParkingDAOImpl<T extends Vehicle> implements ParkingDAO<T> {
     // this is per slot - vehicle
     private Map<Integer, Optional<T>> slotVehicleMap;
 
+    @SuppressWarnings("rawtypes")
     private static MemoryParkingDAOImpl instance = null;
 
+    @SuppressWarnings("unchecked")
     public static <T extends Vehicle> MemoryParkingDAOImpl<T> getInstance(int capacity, ParkingStrategy parkingStrategy)
     {
         if (instance == null)
@@ -92,7 +94,7 @@ public class MemoryParkingDAOImpl<T extends Vehicle> implements ParkingDAO<T> {
             Optional<T> vehicle = slotVehicleMap.get(i);
             if (vehicle.isPresent())
             {
-                statusList.add(i + "\t\t" + vehicle.get().getNumber() + "\t\t" + vehicle.get().getColor());
+                statusList.add(i + "           " + vehicle.get().getNumber() + "      " + vehicle.get().getColor());
             }
         }
         return statusList;

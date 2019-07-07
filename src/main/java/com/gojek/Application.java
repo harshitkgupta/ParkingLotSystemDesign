@@ -17,16 +17,16 @@ public class Application {
     String input = null;
     try
     {
-        System.out.println("===================================================================");
-        System.out.println("===================      GOJEK PARKING LOT     ====================");
-        System.out.println("===================================================================");
-        printUsage();
+//        System.out.println("===================================================================");
+//        System.out.println("===================      GOJEK PARKING LOT     ====================");
+//        System.out.println("===================================================================");
+//        printUsage();
         switch (args.length)
         {
             case 0: // Interactive: command-line input/output
             {
-                System.out.println("Please Enter 'exit' to end Execution");
-                System.out.println("Input:");
+//                System.out.println("Please Enter 'exit' to end Execution");
+//                System.out.println("Input:");
                 while (true)
                 {
                     try

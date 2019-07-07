@@ -24,7 +24,7 @@ public class ParkingServiceImpl implements ParkingService{
             throw new ParkingException(ErrorCode.PARKING_ALREADY_EXIST.getMessage());
 
         this.dataManager = MemoryParkingDAOImpl.getInstance(capacity, new ClosestParkingStrategy());
-        System.out.println("Created parking lot with " + capacity + " slots");
+        System.out.println("Created a parking lot with " + capacity + " slots");
     }
 
     @Override
@@ -82,7 +82,7 @@ public class ParkingServiceImpl implements ParkingService{
         validateParkingLot();
         try
         {
-            System.out.println("Slot No.\tRegistration No.\tColor");
+            System.out.println("Slot No.    Registration No    Colour");
             List<String> statusList = dataManager.getStatus();
             if (statusList.size() == 0)
                 System.out.println("Sorry, parking lot is empty.");
@@ -153,9 +153,11 @@ public class ParkingServiceImpl implements ParkingService{
         try
         {
             List<Integer> slotList = dataManager.getSlotNumbersFromColor(color);
-            if (slotList.size() == 0)
-                System.out.println("Not Found");
-            StringJoiner joiner = new StringJoiner(",");
+            if (slotList.size() == 0) {
+                System.out.print("Not found");
+                return;
+            }
+            StringJoiner joiner = new StringJoiner(", ");
             for (Integer slot : slotList)
             {
                 joiner.add(slot + "");
@@ -180,7 +182,7 @@ public class ParkingServiceImpl implements ParkingService{
         try
         {
             value = dataManager.getSlotNoFromRegistrationNo(registrationNo);
-            System.out.println(value != -1 ? value : "Not Found");
+            System.out.println(value != -1 ? value : "Not found");
         }
         catch (Exception e)
         {

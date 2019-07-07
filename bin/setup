@@ -11,7 +11,11 @@ bundle update --bundler
 
 bundle install # install dependencies
 # * Build/Compile
+../gradlew clean
+../gradlew build
+../gradlew test
+
 # * Run Test Suit to validate
-#
+./run_functional_specs
 # After this is run, bin/parking_lot
 # should Just Work.
